@@ -1,0 +1,15 @@
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\bin\Debug\net8.0-windows\SatyaIDPro.Application.deps.json
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\bin\Debug\net8.0-windows\SatyaIDPro.Application.dll
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\bin\Debug\net8.0-windows\SatyaIDPro.Application.pdb
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\bin\Debug\net8.0-windows\SatyaIDPro.Domain.dll
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\bin\Debug\net8.0-windows\SatyaIDPro.Domain.pdb
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.csproj.AssemblyReference.cache
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.AssemblyInfoInputs.cache
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.AssemblyInfo.cs
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.csproj.CoreCompileInputs.cache
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDP.850A2C0E.Up2Date
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.dll
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\refint\SatyaIDPro.Application.dll
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\SatyaIDPro.Application.pdb
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\obj\Debug\net8.0-windows\ref\SatyaIDPro.Application.dll

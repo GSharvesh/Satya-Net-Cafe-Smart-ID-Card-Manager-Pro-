@@ -1,0 +1,67 @@
+<UserControl x:Class="SatyaIDPro.UI.Views.Pages.UserManagementPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+        <!-- Left: user list + add user -->
+        <StackPanel>
+            <Border Style="{StaticResource CardPanel}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="Users" Style="{StaticResource TextTitle}" Margin="0,0,0,12" />
+                    <ListView ItemsSource="{Binding UserList}" SelectedItem="{Binding SelectedUser}"
+                              Height="200" BorderThickness="1" BorderBrush="{StaticResource BorderBrush}">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Username}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Role}" Style="{StaticResource TextCaption}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <Button Content="🗑  Delete Selected" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding DeleteSelectedCommand}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardPanel}">
+                <StackPanel>
+                    <TextBlock Text="Add New User" Style="{StaticResource TextTitle}" Margin="0,0,0,12" />
+                    <TextBlock Text="Username" Style="{StaticResource TextLabel}" />
+                    <TextBox Text="{Binding NewUsername}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                    <TextBlock Text="Password" Style="{StaticResource TextLabel}" />
+                    <PasswordBox x:Name="NewPasswordBox" Margin="0,4,0,10" />
+                    <TextBlock Text="Role" Style="{StaticResource TextLabel}" />
+                    <ComboBox SelectedValue="{Binding NewRole}" Style="{StaticResource ModernComboBox}" Margin="0,4,0,12">
+                        <ComboBoxItem Content="Admin" /><ComboBoxItem Content="Operator" /><ComboBoxItem Content="Guest" />
+                    </ComboBox>
+                    <Button Content="➕  Add User" Style="{StaticResource PrimaryButton}"
+                            Command="{Binding AddUserCommand}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- Right: change password -->
+        <Border Style="{StaticResource CardPanel}" Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Change My Password" Style="{StaticResource TextTitle}" Margin="0,0,0,12" />
+                <TextBlock Text="Current Password" Style="{StaticResource TextLabel}" />
+                <PasswordBox Margin="0,4,0,10" />
+                <TextBlock Text="New Password" Style="{StaticResource TextLabel}" />
+                <PasswordBox Margin="0,4,0,12" />
+                <Button Content="🔑  Change Password" Style="{StaticResource PrimaryButton}"
+                        Command="{Binding ChangePasswordCommand}" HorizontalAlignment="Left" />
+                <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource TextCaption}"
+                           Margin="0,10,0,0" Foreground="{StaticResource SuccessBrush}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

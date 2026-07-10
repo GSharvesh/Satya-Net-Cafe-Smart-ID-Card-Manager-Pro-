@@ -1,0 +1,68 @@
+<UserControl x:Class="SatyaIDPro.UI.Views.Pages.CustomCardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.RowDefinitions><RowDefinition Height="56"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" Padding="12,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="📂  Import Photo" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Command="{Binding ImportFileCommand}" />
+                <Button Content="🖨  Print" Style="{StaticResource PrimaryButton}" Command="{Binding PrintCommand}" IsEnabled="{Binding IsDocumentLoaded}" />
+                <Button Content="⟳  Preview" Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" Command="{Binding RefreshCardPreviewCommand}" />
+            </StackPanel>
+        </Border>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="280"/><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+            <!-- Fields -->
+            <Border Style="{StaticResource CardPanel}" Margin="8">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Custom Card" Style="{StaticResource TextTitle}" Margin="0,0,0,16" />
+                        <TextBlock Text="Card Title" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding CardTitle}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="Organisation" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding Organisation}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="Name" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding Name}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="Designation" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding Designation}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="ID Number" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding IdNumber}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="Phone" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding Phone}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="Blood Group" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding BloodGroup}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,10" />
+                        <TextBlock Text="Address" Style="{StaticResource TextLabel}" />
+                        <TextBox Text="{Binding Address}" Style="{StaticResource ModernTextBox}" Height="60" Margin="0,4,0,10" TextWrapping="Wrap" AcceptsReturn="True" />
+                        <Separator Margin="0,6,0,10" />
+                        <TextBlock Text="Card Size (mm)" Style="{StaticResource TextLabel}" />
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding CardWidthMm}" Style="{StaticResource ModernTextBox}" />
+                            <TextBlock Grid.Column="1" Text="×" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            <TextBox Grid.Column="2" Text="{Binding CardHeightMm}" Style="{StaticResource ModernTextBox}" />
+                        </Grid>
+                        <Button Content="Reset to CR80" Style="{StaticResource SecondaryButton}" Margin="0,8,0,0" Command="{Binding ResetCardSizeCommand}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <!-- Preview -->
+            <Border Grid.Column="1" Margin="8" CornerRadius="10" Background="#F0F4F8" BorderBrush="{StaticResource BrandBlueBrush}" BorderThickness="2">
+                <Image Source="{Binding CardPreview}" Stretch="Uniform" Margin="24" RenderOptions.BitmapScalingMode="HighQuality" />
+            </Border>
+            <!-- Photo -->
+            <Border Style="{StaticResource CardPanel}" Grid.Column="2" Margin="8">
+                <StackPanel>
+                    <Border CornerRadius="8" Background="#F0F4F8" Height="140" Margin="0,0,0,12">
+                        <Image Source="{Binding PhotoPreview}" Stretch="Uniform" />
+                    </Border>
+                    <Button Content="Choose Photo" Style="{StaticResource SecondaryButton}" Margin="0,0,0,12" Command="{Binding ImportFileCommand}" />
+                    <TextBlock Text="Brightness" Style="{StaticResource TextLabel}" />
+                    <Slider Value="{Binding Brightness}" Style="{StaticResource ModernSlider}" />
+                    <TextBlock Text="Contrast" Style="{StaticResource TextLabel}" Margin="0,6,0,0" />
+                    <Slider Value="{Binding Contrast}" Style="{StaticResource ModernSlider}" />
+                    <Button Content="Apply" Style="{StaticResource PrimaryButton}" Margin="0,10,0,0" Command="{Binding ApplyPhotoEnhancementsCommand}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "SatyaIDPro.Domain/1.0.0": {
+        "runtime": {
+          "SatyaIDPro.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "SatyaIDPro.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

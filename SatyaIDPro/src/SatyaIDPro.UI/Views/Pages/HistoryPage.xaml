@@ -1,0 +1,44 @@
+<UserControl x:Class="SatyaIDPro.UI.Views.Pages.HistoryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid Background="{StaticResource BackgroundBrush}">
+        <Grid.RowDefinitions><RowDefinition Height="56"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}" Padding="12,0"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="From:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <DatePicker SelectedDate="{Binding FilterFrom}" Width="130" />
+                <TextBlock Text="To:" VerticalAlignment="Center" Margin="12,0,6,0" />
+                <DatePicker SelectedDate="{Binding FilterTo}" Width="130" />
+                <Button Content="🔍  Load" Style="{StaticResource PrimaryButton}" Margin="10,0,8,0" Command="{Binding LoadCommand}" />
+                <Button Content="🖨  Re-print" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"
+                        Command="{Binding ReprintCommand}" />
+                <Button Content="🗑  Delete" Style="{StaticResource SecondaryButton}"
+                        Command="{Binding DeleteSelectedCommand}" />
+                <TextBlock Text="{Binding TotalCount, StringFormat={}{0} jobs}" VerticalAlignment="Center"
+                           Margin="16,0,0,0" Style="{StaticResource TextCaption}" />
+            </StackPanel>
+        </Border>
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Jobs2}" SelectedItem="{Binding SelectedJob}"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  GridLinesVisibility="Horizontal" BorderThickness="0" Margin="8"
+                  RowBackground="{StaticResource SurfaceBrush}" AlternatingRowBackground="#F8FAFC">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Job #"     Binding="{Binding Id}"               Width="70" />
+                <DataGridTextColumn Header="Type"      Binding="{Binding DocumentType}"      Width="130" />
+                <DataGridTextColumn Header="Doc #"     Binding="{Binding DocumentNumber}"    Width="160" />
+                <DataGridTextColumn Header="Customer"  Binding="{Binding Customer.Name}"     Width="180" />
+                <DataGridTextColumn Header="Operator"  Binding="{Binding OperatorName}"      Width="120" />
+                <DataGridTextColumn Header="Prints"    Binding="{Binding PrintCount}"        Width="70" />
+                <DataGridTextColumn Header="Status"    Binding="{Binding Status}"            Width="100" />
+                <DataGridTextColumn Header="Date"      Binding="{Binding CreatedAt, StringFormat={}{0:dd MMM yyyy HH:mm}}" Width="160" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

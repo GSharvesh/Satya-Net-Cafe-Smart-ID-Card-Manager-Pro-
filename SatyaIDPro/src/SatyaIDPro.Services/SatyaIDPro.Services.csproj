@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SatyaIDPro.Domain\SatyaIDPro.Domain.csproj" />
+    <ProjectReference Include="..\SatyaIDPro.Application\SatyaIDPro.Application.csproj" />
+    <ProjectReference Include="..\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ZXing.Net" Version="0.16.9" />
+    <PackageReference Include="ZXing.Net.Bindings.Windows.Compatibility" Version="0.16.9" />
+    <PackageReference Include="Tesseract" Version="5.2.0" />
+    <PackageReference Include="PDFtoImage" Version="4.1.0" />
+  </ItemGroup>
+</Project>

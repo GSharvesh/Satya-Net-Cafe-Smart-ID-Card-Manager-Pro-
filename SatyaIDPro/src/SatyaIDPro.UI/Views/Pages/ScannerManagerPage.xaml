@@ -1,0 +1,38 @@
+<UserControl x:Class="SatyaIDPro.UI.Views.Pages.ScannerManagerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:i="http://schemas.microsoft.com/xaml/behaviors">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadScannersCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <Grid Background="{StaticResource BackgroundBrush}" Margin="16">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="320"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Style="{StaticResource CardPanel}">
+            <StackPanel>
+                <TextBlock Text="Available Scanners" Style="{StaticResource TextTitle}" Margin="0,0,0,12" />
+                <ListBox ItemsSource="{Binding Scanners}" SelectedValue="{Binding SelectedScanner}"
+                         BorderThickness="1" BorderBrush="{StaticResource BorderBrush}" Height="180" />
+                <Button Content="⟳  Refresh"   Style="{StaticResource SecondaryButton}" Margin="0,8,0,0" Command="{Binding LoadScannersCommand}" />
+                <Button Content="📠  Scan Now"  Style="{StaticResource PrimaryButton}"   Margin="0,8,0,0" Command="{Binding ScanCommand}" />
+                <Separator Margin="0,16" />
+                <TextBlock Text="DPI" Style="{StaticResource TextLabel}" />
+                <ComboBox SelectedValue="{Binding Dpi}" Style="{StaticResource ModernComboBox}" Margin="0,4,0,10">
+                    <ComboBoxItem Content="150" /><ComboBoxItem Content="300" /><ComboBoxItem Content="600" />
+                </ComboBox>
+                <CheckBox Content="Color Mode"  IsChecked="{Binding ColorMode}" Margin="0,4,0,8" />
+                <CheckBox Content="Auto Crop"   IsChecked="{Binding AutoCrop}"  Margin="0,4,0,8" />
+                <CheckBox Content="Use ADF"     IsChecked="{Binding UseAdf}"    Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardPanel}" Grid.Column="1">
+            <Grid>
+                <TextBlock Text="Scan Preview" Style="{StaticResource TextTitle}"
+                           VerticalAlignment="Top" Margin="0,0,0,8" />
+                <Image Source="{Binding ScannedPreview}" Stretch="Uniform" Margin="0,36,0,0"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

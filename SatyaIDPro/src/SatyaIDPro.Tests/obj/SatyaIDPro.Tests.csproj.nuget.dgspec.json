@@ -1,0 +1,573 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Tests\\SatyaIDPro.Tests.csproj": {}
+  },
+  "projects": {
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj",
+        "projectName": "SatyaIDPro.Application",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "FluentValidation": {
+              "target": "Package",
+              "version": "[11.9.0, )"
+            },
+            "MediatR": {
+              "target": "Package",
+              "version": "[12.2.0, )"
+            },
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Database\\SatyaIDPro.Database.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Database\\SatyaIDPro.Database.csproj",
+        "projectName": "SatyaIDPro.Database",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Database\\SatyaIDPro.Database.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Database\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj",
+        "projectName": "SatyaIDPro.Domain",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Imaging\\SatyaIDPro.Imaging.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Imaging\\SatyaIDPro.Imaging.csproj",
+        "projectName": "SatyaIDPro.Imaging",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Imaging\\SatyaIDPro.Imaging.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Imaging\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Microsoft.Extensions.Logging.Abstractions": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "OpenCvSharp4.Windows": {
+              "target": "Package",
+              "version": "[4.9.0.20240103, )"
+            },
+            "SixLabors.ImageSharp": {
+              "target": "Package",
+              "version": "[3.1.5, )"
+            },
+            "SixLabors.ImageSharp.Drawing": {
+              "target": "Package",
+              "version": "[2.1.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Infrastructure\\SatyaIDPro.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Infrastructure\\SatyaIDPro.Infrastructure.csproj",
+        "projectName": "SatyaIDPro.Infrastructure",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Infrastructure\\SatyaIDPro.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Database\\SatyaIDPro.Database.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Database\\SatyaIDPro.Database.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.Design": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.EntityFrameworkCore.Sqlite": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Microsoft.Extensions.DependencyInjection": {
+              "target": "Package",
+              "version": "[8.0.0, )"
+            },
+            "Serilog": {
+              "target": "Package",
+              "version": "[3.1.1, )"
+            },
+            "Serilog.Sinks.File": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Services\\SatyaIDPro.Services.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Services\\SatyaIDPro.Services.csproj",
+        "projectName": "SatyaIDPro.Services",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Services\\SatyaIDPro.Services.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Services\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Imaging\\SatyaIDPro.Imaging.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Imaging\\SatyaIDPro.Imaging.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "PDFtoImage": {
+              "target": "Package",
+              "version": "[4.1.0, )"
+            },
+            "Tesseract": {
+              "target": "Package",
+              "version": "[5.2.0, )"
+            },
+            "ZXing.Net": {
+              "target": "Package",
+              "version": "[0.16.9, )"
+            },
+            "ZXing.Net.Bindings.Windows.Compatibility": {
+              "target": "Package",
+              "version": "[0.16.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Tests\\SatyaIDPro.Tests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Tests\\SatyaIDPro.Tests.csproj",
+        "projectName": "SatyaIDPro.Tests",
+        "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Tests\\SatyaIDPro.Tests.csproj",
+        "packagesPath": "C:\\Users\\palani\\.nuget\\packages\\",
+        "outputPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Tests\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\palani\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Application\\SatyaIDPro.Application.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Domain\\SatyaIDPro.Domain.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Infrastructure\\SatyaIDPro.Infrastructure.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Infrastructure\\SatyaIDPro.Infrastructure.csproj"
+              },
+              "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Services\\SatyaIDPro.Services.csproj": {
+                "projectPath": "D:\\Satya Net Cafe\\Satya Net Cafe - Smart ID Card Manager Pro\\SatyaIDPro\\src\\SatyaIDPro.Services\\SatyaIDPro.Services.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "FluentAssertions": {
+              "target": "Package",
+              "version": "[6.12.0, )"
+            },
+            "Microsoft.NET.Test.Sdk": {
+              "target": "Package",
+              "version": "[17.9.0, )"
+            },
+            "Moq": {
+              "target": "Package",
+              "version": "[4.20.70, )"
+            },
+            "xunit": {
+              "target": "Package",
+              "version": "[2.7.0, )"
+            },
+            "xunit.runner.visualstudio": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[2.5.7, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.422/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

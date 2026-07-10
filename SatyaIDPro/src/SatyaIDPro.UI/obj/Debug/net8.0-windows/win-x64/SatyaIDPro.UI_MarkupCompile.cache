@@ -1,0 +1,20 @@
+﻿SatyaIDPro.UI
+
+
+winexe
+C#
+.cs
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.UI\obj\Debug\net8.0-windows\win-x64\
+SatyaIDPro.UI
+none
+false
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.UI\App.xaml
+251205887118
+
+48-1386879370
+275-1475236962
+Themes\AppTheme.xaml;Themes\Colors.xaml;Themes\Controls.xaml;Themes\Typography.xaml;Views\LoginWindow.xaml;Views\MainWindow.xaml;Views\Pages\AadhaarPage.xaml;Views\Pages\AbhaPage.xaml;Views\Pages\AyushmanPage.xaml;Views\Pages\BackupPage.xaml;Views\Pages\CustomCardPage.xaml;Views\Pages\CustomerDatabasePage.xaml;Views\Pages\DashboardPage.xaml;Views\Pages\DrivingLicencePage.xaml;Views\Pages\EShramPage.xaml;Views\Pages\HealthCardPage.xaml;Views\Pages\HistoryPage.xaml;Views\Pages\PanPage.xaml;Views\Pages\PassportPage.xaml;Views\Pages\PrinterManagerPage.xaml;Views\Pages\ReportsPage.xaml;Views\Pages\ScannerManagerPage.xaml;Views\Pages\SettingsPage.xaml;Views\Pages\UserManagementPage.xaml;Views\Pages\VoterIdPage.xaml;
+
+False
+

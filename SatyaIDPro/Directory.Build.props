@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <LangVersion>latest</LangVersion>
+    <Authors>Satya Digital Services</Authors>
+    <Company>Satya Digital Services</Company>
+    <Copyright>Copyright © 2024 Satya Digital Services</Copyright>
+  </PropertyGroup>
+</Project>

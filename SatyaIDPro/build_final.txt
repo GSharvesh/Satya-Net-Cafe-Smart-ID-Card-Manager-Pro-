@@ -1,0 +1,28 @@
+  Determining projects to restore...
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.5 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8 [D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\SatyaIDPro.sln]
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.5 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc [D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\SatyaIDPro.sln]
+  All projects are up-to-date for restore.
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.5 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.5 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc
+  SatyaIDPro.Domain -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Domain\bin\Debug\net8.0-windows\SatyaIDPro.Domain.dll
+  SatyaIDPro.Application -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Application\bin\Debug\net8.0-windows\SatyaIDPro.Application.dll
+  SatyaIDPro.Database -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Database\bin\Debug\net8.0-windows\SatyaIDPro.Database.dll
+  SatyaIDPro.Printing -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Printing\bin\Debug\net8.0-windows\SatyaIDPro.Printing.dll
+  SatyaIDPro.Imaging -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\bin\Debug\net8.0-windows\SatyaIDPro.Imaging.dll
+  SatyaIDPro.Reporting -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Reporting\bin\Debug\net8.0-windows\SatyaIDPro.Reporting.dll
+  SatyaIDPro.Scanner -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Scanner\bin\Debug\net8.0-windows\SatyaIDPro.Scanner.dll
+  SatyaIDPro.Infrastructure -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Infrastructure\bin\Debug\net8.0-windows\SatyaIDPro.Infrastructure.dll
+  SatyaIDPro.Services -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Services\bin\Debug\net8.0-windows\SatyaIDPro.Services.dll
+  SatyaIDPro.Tests -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Tests\bin\Debug\net8.0-windows\SatyaIDPro.Tests.dll
+  SatyaIDPro.UI -> D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.UI\bin\Debug\net8.0-windows\win-x64\SatyaIDPro.UI.dll
+
+Build succeeded.
+
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.5 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8 [D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\SatyaIDPro.sln]
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.5 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc [D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\SatyaIDPro.sln]
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.5 has a known high severity vulnerability, https://github.com/advisories/GHSA-2cmq-823j-5qj8
+D:\Satya Net Cafe\Satya Net Cafe - Smart ID Card Manager Pro\SatyaIDPro\src\SatyaIDPro.Imaging\SatyaIDPro.Imaging.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.5 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-rxmq-m78w-7wmc
+    4 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:04.71

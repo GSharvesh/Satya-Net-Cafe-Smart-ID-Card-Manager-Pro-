@@ -1,0 +1,164 @@
+<Window x:Class="SatyaIDPro.UI.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:pages="clr-namespace:SatyaIDPro.UI.Views.Pages"
+        xmlns:vmPages="clr-namespace:SatyaIDPro.UI.ViewModels.Pages"
+        Title="SATYA ID PRO"
+        Width="1400" Height="860"
+        MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+        <DataTemplate DataType="{x:Type vmPages:DashboardViewModel}">       <pages:DashboardPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:AadhaarViewModel}">         <pages:AadhaarPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:PanViewModel}">             <pages:PanPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:VoterIdViewModel}">         <pages:VoterIdPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:DrivingLicenceViewModel}">  <pages:DrivingLicencePage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:PassportViewModel}">        <pages:PassportPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:HealthCardViewModel}">      <pages:HealthCardPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:AyushmanViewModel}">        <pages:AyushmanPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:AbhaViewModel}">            <pages:AbhaPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:EShramViewModel}">          <pages:EShramPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:CustomCardViewModel}">      <pages:CustomCardPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:CustomerDatabaseViewModel}"><pages:CustomerDatabasePage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:HistoryViewModel}">         <pages:HistoryPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:PrinterManagerViewModel}">  <pages:PrinterManagerPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:ScannerManagerViewModel}">  <pages:ScannerManagerPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:SettingsViewModel}">        <pages:SettingsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:ReportsViewModel}">         <pages:ReportsPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:BackupViewModel}">          <pages:BackupPage /></DataTemplate>
+        <DataTemplate DataType="{x:Type vmPages:UserManagementViewModel}">  <pages:UserManagementPage /></DataTemplate>
+    </Window.Resources>
+
+    <Border CornerRadius="12" Background="{StaticResource BackgroundBrush}">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" BlurRadius="24" ShadowDepth="0" Opacity="0.2" />
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="48" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="28" />
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Border Grid.Row="0" CornerRadius="12,12,0,0"
+                    MouseDown="TitleBar_MouseDown">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1565C0" Offset="0"/>
+                        <GradientStop Color="#0D47A1" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="16,0" VerticalAlignment="Center">
+                        <TextBlock Text="🪪" FontSize="20" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="SATYA ID PRO" Foreground="White" FontSize="14" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding CurrentPageTitle}"
+                               Foreground="#90CAF9" FontSize="13"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0">
+                        <TextBlock Text="{Binding CurrentTime}" Foreground="White" VerticalAlignment="Center" Margin="0,0,16,0" FontSize="12"/>
+                        <Button Content="—" Style="{StaticResource IconButton}" Foreground="White" Click="Minimize_Click" Width="36" Height="36"/>
+                        <Button Content="□" Style="{StaticResource IconButton}" Foreground="White" Click="Maximize_Click" Width="36" Height="36"/>
+                        <Button Content="✕" Style="{StaticResource IconButton}" Foreground="White" Click="Close_Click" Width="36" Height="36"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Main Area -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Nav -->
+                <Border>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                            <GradientStop Color="#1A237E" Offset="0"/>
+                            <GradientStop Color="#1565C0" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Margin="0,8,0,8">
+
+                            <TextBlock Text="MAIN" Foreground="#5C85C0" FontSize="10" FontWeight="Bold" Margin="20,10,0,4"/>
+                            <RadioButton Content="⬛  Dashboard"      Style="{StaticResource NavButton}" IsChecked="True" Command="{Binding NavigateDashboardCommand}"/>
+
+                            <TextBlock Text="GOVERNMENT IDs" Foreground="#5C85C0" FontSize="10" FontWeight="Bold" Margin="20,10,0,4"/>
+                            <RadioButton Content="🪪  Aadhaar Card"  Style="{StaticResource NavButton}" Command="{Binding NavigateAadhaarCommand}"/>
+                            <RadioButton Content="💳  PAN Card"       Style="{StaticResource NavButton}" Command="{Binding NavigatePanCommand}"/>
+                            <RadioButton Content="🗳  Voter ID"       Style="{StaticResource NavButton}" Command="{Binding NavigateVoterCommand}"/>
+                            <RadioButton Content="🚗  Driving Licence" Style="{StaticResource NavButton}" Command="{Binding NavigateDrivingLicenceCommand}"/>
+                            <RadioButton Content="🛂  Passport"       Style="{StaticResource NavButton}" Command="{Binding NavigatePassportCommand}"/>
+                            <RadioButton Content="🏥  Health Card"    Style="{StaticResource NavButton}" Command="{Binding NavigateHealthCommand}"/>
+                            <RadioButton Content="🩺  Ayushman"       Style="{StaticResource NavButton}" Command="{Binding NavigateAyushmanCommand}"/>
+                            <RadioButton Content="💊  ABHA Card"      Style="{StaticResource NavButton}" Command="{Binding NavigateAbhaCommand}"/>
+                            <RadioButton Content="👷  E-Shram Card"   Style="{StaticResource NavButton}" Command="{Binding NavigateEShramCommand}"/>
+
+                            <TextBlock Text="CUSTOM" Foreground="#5C85C0" FontSize="10" FontWeight="Bold" Margin="20,10,0,4"/>
+                            <RadioButton Content="🎴  Custom PVC"     Style="{StaticResource NavButton}" Command="{Binding NavigateCustomCardCommand}"/>
+
+                            <TextBlock Text="DATA" Foreground="#5C85C0" FontSize="10" FontWeight="Bold" Margin="20,10,0,4"/>
+                            <RadioButton Content="📋  History"        Style="{StaticResource NavButton}" Command="{Binding NavigateHistoryCommand}"/>
+                            <RadioButton Content="👥  Customers"      Style="{StaticResource NavButton}" Command="{Binding NavigateCustomersCommand}"/>
+                            <RadioButton Content="📊  Reports"        Style="{StaticResource NavButton}" Command="{Binding NavigateReportsCommand}"/>
+
+                            <TextBlock Text="SYSTEM" Foreground="#5C85C0" FontSize="10" FontWeight="Bold" Margin="20,10,0,4"/>
+                            <RadioButton Content="🖨  Printer"        Style="{StaticResource NavButton}" Command="{Binding NavigatePrinterManagerCommand}"/>
+                            <RadioButton Content="📠  Scanner"        Style="{StaticResource NavButton}" Command="{Binding NavigateScannerManagerCommand}"/>
+                            <RadioButton Content="👤  Users"          Style="{StaticResource NavButton}" Command="{Binding NavigateUsersCommand}"/>
+                            <RadioButton Content="💾  Backup"         Style="{StaticResource NavButton}" Command="{Binding NavigateBackupCommand}"/>
+                            <RadioButton Content="⚙  Settings"       Style="{StaticResource NavButton}" Command="{Binding NavigateSettingsCommand}"/>
+
+                            <!-- Operator badge -->
+                            <Border Margin="12,16,12,8" CornerRadius="8" Background="#FFFFFF15" Padding="10,8">
+                                <StackPanel>
+                                    <TextBlock Text="👤" FontSize="18" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding OperatorName}" Foreground="White" FontSize="12"
+                                               FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                                    <TextBlock Text="Online" Foreground="#90CAF9" FontSize="10" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <!-- Page Content -->
+                <ContentPresenter Grid.Column="1" Content="{Binding CurrentPage}"/>
+            </Grid>
+
+            <!-- Status Bar -->
+            <Border Grid.Row="2" CornerRadius="0,0,12,12" Padding="16,0">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#1A237E" Offset="0"/>
+                        <GradientStop Color="#1565C0" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding CurrentPage.StatusMessage}" Foreground="#90CAF9" FontSize="11" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="SATYA ID PRO  v1.0.0" Foreground="#5C85C0" FontSize="11" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

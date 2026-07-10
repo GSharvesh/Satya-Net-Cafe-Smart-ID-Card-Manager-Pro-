@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WIA 2.0 is accessed via late-bound COM (Type.GetTypeFromProgID) — no COMReference needed -->
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SatyaIDPro.Domain\SatyaIDPro.Domain.csproj" />
+    <ProjectReference Include="..\SatyaIDPro.Application\SatyaIDPro.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,3 @@
+Build started...
+Build succeeded.
+The name 'InitialCreate' is used by an existing migration.
