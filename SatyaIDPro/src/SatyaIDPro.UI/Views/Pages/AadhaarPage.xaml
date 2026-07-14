@@ -1,230 +1,200 @@
 <UserControl x:Class="SatyaIDPro.UI.Views.Pages.AadhaarPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
-             AllowDrop="True"
-             Drop="Grid_Drop">
-
-    <UserControl.Resources>
-        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
-    </UserControl.Resources>
+             AllowDrop="True" Drop="Page_Drop" DragOver="Page_DragOver">
 
     <Grid Background="{StaticResource BackgroundBrush}">
         <Grid.RowDefinitions>
-            <RowDefinition Height="56" />   <!-- Toolbar -->
-            <RowDefinition Height="*" />    <!-- Three-column editor -->
+            <RowDefinition Height="54"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="32"/>
         </Grid.RowDefinitions>
 
-        <!-- ── Toolbar ──────────────────────────────────────────────────── -->
+        <!-- ── Toolbar ──────────────────────────────────────────────── -->
         <Border Grid.Row="0" Background="{StaticResource SurfaceBrush}"
-                Padding="12,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Content="📂  Import File"   Style="{StaticResource PrimaryButton}"   Margin="0,0,8,0"
-                        Command="{Binding ImportFileCommand}" />
-                <Button Content="📠  Scan"          Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
-                <Button Content="📷  Camera"        Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" />
-                <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="4,8" />
-                <Button Content="💾  Save"          Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"
-                        Command="{Binding SaveCommand}"
-                        IsEnabled="{Binding IsDocumentLoaded}" />
-                <Button Content="🖨  Print"         Style="{StaticResource PrimaryButton}"   Margin="0,0,8,0"
-                        Command="{Binding PrintCommand}"
-                        IsEnabled="{Binding IsDocumentLoaded}" />
-                <Button Content="⟳  Preview"       Style="{StaticResource SecondaryButton}" Margin="0,0,0,0"
-                        Command="{Binding RefreshCardPreviewCommand}"
-                        IsEnabled="{Binding IsDocumentLoaded}" />
-
-                <!-- Spinner -->
-                <TextBlock Text="  Processing…"
-                           Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,0">
+            <WrapPanel VerticalAlignment="Center">
+                <Button Content="📂  Import File"  Style="{StaticResource PrimaryButton}"   Margin="0,0,8,0" Command="{Binding ImportFileCommand}"/>
+                <Button Content="💾  Save"          Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding SaveCommand}" IsEnabled="{Binding IsDocumentLoaded}"/>
+                <Button Content="🖨  Print"         Style="{StaticResource PrimaryButton}"   Margin="0,0,8,0" Command="{Binding PrintCommand}" IsEnabled="{Binding IsDocumentLoaded}"/>
+                <Button Content="⟳  Refresh Preview" Style="{StaticResource SecondaryButton}" Command="{Binding RefreshCardPreviewCommand}" IsEnabled="{Binding IsDocumentLoaded}"/>
+                <Separator Margin="8,4"/>
+                <TextBlock Text="{Binding LoadedFileName}" VerticalAlignment="Center"
+                           Foreground="{StaticResource BrandBlueBrush}" FontWeight="SemiBold" FontSize="12"/>
+                <TextBlock Text="  ⏳ Processing…" VerticalAlignment="Center" FontStyle="Italic" FontSize="12"
                            Foreground="{StaticResource BrandBlueBrush}"
-                           VerticalAlignment="Center" Margin="12,0,0,0" FontStyle="Italic" />
-            </StackPanel>
+                           Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}"/>
+            </WrapPanel>
         </Border>
 
-        <!-- ── Three-column layout ──────────────────────────────────────── -->
+        <!-- ── Main 3-column editor ─────────────────────────────────── -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="260" />    <!-- Left: fields -->
-                <ColumnDefinition Width="*" />      <!-- Center: card preview -->
-                <ColumnDefinition Width="280" />    <!-- Right: photo editor + print -->
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="270"/>
             </Grid.ColumnDefinitions>
 
-            <!-- ── Left Panel: extracted fields ──────────────────────────── -->
-            <Border Style="{StaticResource CardPanel}" Grid.Column="0"
-                    Margin="8" VerticalAlignment="Stretch">
+            <!-- LEFT: Fields -->
+            <Border Style="{StaticResource CardPanel}" Margin="6,6,3,6" VerticalAlignment="Stretch">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
-                        <TextBlock Text="Aadhaar Details" Style="{StaticResource TextTitle}" Margin="0,0,0,16" />
+                        <TextBlock Text="Aadhaar Details" Style="{StaticResource TextTitle}" Margin="0,0,0,14"/>
 
-                        <TextBlock Text="UID" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding Uid}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,12" />
+                        <TextBlock Text="UID Number"    Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding DocumentNumber, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Margin="0,4,0,12" FontFamily="Consolas"/>
 
-                        <TextBlock Text="VID" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding Vid}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,12" />
+                        <TextBlock Text="Full Name (English)" Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Margin="0,4,0,12"/>
 
-                        <TextBlock Text="Full Name (English)" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding Name}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,12" />
+                        <TextBlock Text="Name (Regional)" Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding FatherName, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Margin="0,4,0,12"/>
 
-                        <TextBlock Text="Name (Hindi / Regional)" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding NameInHindi}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,12" />
+                        <TextBlock Text="Date of Birth"  Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding DateOfBirth, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Margin="0,4,0,12"/>
 
-                        <TextBlock Text="Date of Birth" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding DateOfBirth}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,12" />
-
-                        <TextBlock Text="Gender" Style="{StaticResource TextLabel}" />
-                        <ComboBox SelectedValue="{Binding Gender}" Style="{StaticResource ModernComboBox}" Margin="0,4,0,12">
-                            <ComboBoxItem Content="Male" />
-                            <ComboBoxItem Content="Female" />
-                            <ComboBoxItem Content="Transgender" />
+                        <TextBlock Text="Gender" Style="{StaticResource TextLabel}"/>
+                        <ComboBox  SelectedValue="{Binding Gender}" Style="{StaticResource ModernComboBox}" Margin="0,4,0,12">
+                            <ComboBoxItem Content="Male"/>
+                            <ComboBoxItem Content="Female"/>
+                            <ComboBoxItem Content="Transgender"/>
                         </ComboBox>
 
-                        <TextBlock Text="Address" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding Address}" Style="{StaticResource ModernTextBox}"
-                                 Margin="0,4,0,12" Height="80"
-                                 TextWrapping="Wrap" AcceptsReturn="True" />
+                        <TextBlock Text="Address" Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Height="80"
+                                   Margin="0,4,0,12" TextWrapping="Wrap" AcceptsReturn="True"/>
 
-                        <Separator Margin="0,4,0,12" />
-                        <TextBlock Text="Customer Info" Style="{StaticResource TextTitle}" Margin="0,0,0,8" />
-                        <TextBlock Text="Customer Name" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding CustomerName}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,8" />
-                        <TextBlock Text="Phone" Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding CustomerPhone}" Style="{StaticResource ModernTextBox}" Margin="0,4,0,0" />
+                        <Separator Margin="0,4,0,12"/>
+                        <TextBlock Text="Customer Info" Style="{StaticResource TextTitle}" Margin="0,0,0,8"/>
+                        <TextBlock Text="Customer Name" Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding CustomerName, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Margin="0,4,0,8"/>
+                        <TextBlock Text="Phone" Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding CustomerPhone, UpdateSourceTrigger=PropertyChanged}"
+                                   Style="{StaticResource ModernTextBox}" Margin="0,4,0,4"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
 
-            <!-- ── Center: Card Preview ───────────────────────────────────── -->
-            <Grid Grid.Column="1">
+            <!-- CENTER: Preview -->
+            <Grid Grid.Column="1" Margin="3,6">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="*" />
-                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- Drop zone / Preview -->
-                <Border Margin="8" CornerRadius="10" Background="#F0F4F8"
-                        BorderBrush="{StaticResource BrandBlueBrush}"
-                        BorderThickness="2" AllowDrop="True">
+                <!-- Drop zone + preview -->
+                <Border Grid.Row="0" CornerRadius="10" BorderThickness="2.5"
+                        AllowDrop="True" Drop="Page_Drop" DragOver="Page_DragOver">
+                    <Border.BorderBrush>
+                        <SolidColorBrush Color="{StaticResource BrandBlueColor}"/>
+                    </Border.BorderBrush>
+                    <Border.Background>
+                        <SolidColorBrush Color="#F0F4FF"/>
+                    </Border.Background>
+
                     <Grid>
-                        <!-- Empty state -->
+                        <!-- Empty state (before import) -->
                         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
-                                    Visibility="{Binding IsDocumentLoaded, Converter={StaticResource BoolToVisibility}}">
-                        </StackPanel>
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <TextBlock Text="🪪" FontSize="64" HorizontalAlignment="Center"
-                                       Visibility="{Binding IsDocumentLoaded, Converter={StaticResource BoolToVisibility}}" />
-                            <TextBlock Text="Drop PDF / Image here" FontSize="18"
-                                       Foreground="{StaticResource TextSecondaryBrush}"
-                                       HorizontalAlignment="Center" />
-                            <TextBlock Text="or click Import File above"
-                                       Foreground="{StaticResource TextSecondaryBrush}"
-                                       HorizontalAlignment="Center" Margin="0,6,0,0" />
+                                    Visibility="{Binding IsDocumentLoaded, Converter={StaticResource InverseBoolToVisibility}}">
+                            <TextBlock Text="🪪" FontSize="72" HorizontalAlignment="Center" Opacity="0.4"/>
+                            <TextBlock Text="Drop Aadhaar PDF / Image here"
+                                       FontSize="18" FontWeight="SemiBold"
+                                       Foreground="#7090C0" HorizontalAlignment="Center" Margin="0,12,0,6"/>
+                            <TextBlock Text="— or click  📂 Import File  above —"
+                                       FontSize="13" Foreground="#9090A0" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Supports: PDF, JPG, PNG, BMP, TIFF"
+                                       FontSize="11" Foreground="#B0B0B0" HorizontalAlignment="Center" Margin="0,6,0,0"/>
                         </StackPanel>
 
-                        <!-- Card preview image -->
-                        <Image Source="{Binding CardPreview}"
-                               Stretch="Uniform" Margin="24"
+                        <!-- Card preview image (after import) -->
+                        <Image Source="{Binding CardPreview}" Stretch="Uniform" Margin="20"
                                RenderOptions.BitmapScalingMode="HighQuality"
-                               Visibility="{Binding IsDocumentLoaded, Converter={StaticResource BoolToVisibility}}" />
+                               Visibility="{Binding IsDocumentLoaded, Converter={StaticResource BoolToVisibility}}"/>
+
+                        <!-- Busy overlay -->
+                        <Border Background="#CC000000" CornerRadius="8"
+                                Visibility="{Binding IsBusy, Converter={StaticResource BoolToVisibility}}">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <TextBlock Text="⏳" FontSize="40" HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding StatusMessage}" Foreground="White"
+                                           FontSize="14" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Border>
                     </Grid>
                 </Border>
 
-                <!-- Print layout selector -->
-                <Border Grid.Row="1" Style="{StaticResource CardPanel}" Margin="8,0,8,8">
+                <!-- Print layout bar -->
+                <Border Grid.Row="1" Style="{StaticResource CardPanel}" Margin="0,6,0,0" Padding="10,8">
                     <WrapPanel>
-                        <TextBlock Text="Layout:" VerticalAlignment="Center" Margin="0,0,8,0"
-                                   Style="{StaticResource TextLabel}" />
-                        <RadioButton Content="1" Margin="4,0" />
-                        <RadioButton Content="2" Margin="4,0" />
-                        <RadioButton Content="4" Margin="4,0" />
-                        <RadioButton Content="6" Margin="4,0" />
-                        <RadioButton Content="8" Margin="4,0" />
-                        <RadioButton Content="12" Margin="4,0" />
-                        <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="8,0" />
-                        <TextBlock Text="Copies:" VerticalAlignment="Center" Margin="0,0,8,0"
-                                   Style="{StaticResource TextLabel}" />
-                        <TextBox Text="{Binding Copies}" Width="50"
-                                 Style="{StaticResource ModernTextBox}" />
-                        <Separator Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" Margin="8,0" />
-                        <TextBlock Text="Printer:" VerticalAlignment="Center" Margin="0,0,8,0"
-                                   Style="{StaticResource TextLabel}" />
-                        <ComboBox ItemsSource="{Binding AvailablePrinters}"
-                                  SelectedValue="{Binding PrintOptions.PrinterName}"
-                                  Width="200" Style="{StaticResource ModernComboBox}" />
+                        <TextBlock Text="Copies:" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource TextLabel}"/>
+                        <TextBox   Text="{Binding Copies}" Width="46" Style="{StaticResource ModernTextBox}" Padding="6,4"/>
+                        <Separator Margin="8,0"/>
+                        <TextBlock Text="Printer:" VerticalAlignment="Center" Margin="0,0,6,0" Style="{StaticResource TextLabel}"/>
+                        <ComboBox  ItemsSource="{Binding AvailablePrinters}"
+                                   SelectedValue="{Binding PrintOptions.PrinterName}"
+                                   Width="220" Style="{StaticResource ModernComboBox}"/>
+                        <Button    Content="⟳" Style="{StaticResource SecondaryButton}" Margin="4,0,0,0"
+                                   Command="{Binding LoadPrintersCommand}" ToolTip="Refresh printers" Padding="8,4"/>
                     </WrapPanel>
                 </Border>
             </Grid>
 
-            <!-- ── Right Panel: Photo Editor ──────────────────────────────── -->
-            <Border Style="{StaticResource CardPanel}" Grid.Column="2"
-                    Margin="8" VerticalAlignment="Stretch">
+            <!-- RIGHT: Photo editor -->
+            <Border Style="{StaticResource CardPanel}" Grid.Column="2" Margin="3,6,6,6">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <!-- Photo display -->
-                        <Border CornerRadius="8" Background="#F0F4F8"
-                                Height="160" Margin="0,0,0,12" ClipToBounds="True">
+                        <Border CornerRadius="8" Background="#F0F4F8" Height="170" Margin="0,0,0,10" ClipToBounds="True">
                             <Grid>
-                                <TextBlock Text="No Photo" VerticalAlignment="Center"
-                                           HorizontalAlignment="Center"
-                                           Foreground="{StaticResource TextSecondaryBrush}" />
-                                <Image Source="{Binding PhotoPreview}"
-                                       Stretch="Uniform"
-                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                <TextBlock Text="No Photo" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                           Foreground="#AAAAAA" FontSize="13"/>
+                                <Image Source="{Binding PhotoPreview}" Stretch="UniformToFill"
+                                       RenderOptions.BitmapScalingMode="HighQuality"/>
                             </Grid>
                         </Border>
 
-                        <WrapPanel HorizontalAlignment="Center" Margin="0,0,0,12">
-                            <Button Content="Replace" Style="{StaticResource SecondaryButton}"
-                                    Padding="10,6" FontSize="11" Margin="2" />
-                            <Button Content="Remove BG" Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding RemoveBackgroundCommand}"
-                                    Padding="10,6" FontSize="11" Margin="2" />
-                            <Button Content="Crop" Style="{StaticResource SecondaryButton}"
-                                    Padding="10,6" FontSize="11" Margin="2" />
+                        <WrapPanel HorizontalAlignment="Center" Margin="0,0,0,10">
+                            <Button Content="🔄 Replace"    Style="{StaticResource SecondaryButton}" Padding="8,5" FontSize="11" Margin="2" Command="{Binding ImportFileCommand}"/>
+                            <Button Content="🚫 Remove BG"  Style="{StaticResource SecondaryButton}" Padding="8,5" FontSize="11" Margin="2" Command="{Binding RemoveBackgroundCommand}"/>
                         </WrapPanel>
 
-                        <Separator Margin="0,0,0,12" />
-                        <TextBlock Text="Photo Adjustments" Style="{StaticResource TextTitle}" Margin="0,0,0,10" />
+                        <Separator Margin="0,0,0,10"/>
+                        <TextBlock Text="Photo Adjustments" Style="{StaticResource TextTitle}" Margin="0,0,0,10"/>
 
-                        <!-- Sliders -->
-                        <TextBlock Text="Brightness" Style="{StaticResource TextLabel}" />
-                        <Slider Value="{Binding Brightness}" Style="{StaticResource ModernSlider}" />
+                        <TextBlock Text="Brightness" Style="{StaticResource TextLabel}"/>
+                        <Slider    Value="{Binding Brightness}" Minimum="-1" Maximum="1" Style="{StaticResource ModernSlider}"/>
 
-                        <TextBlock Text="Contrast" Style="{StaticResource TextLabel}" Margin="0,6,0,0" />
-                        <Slider Value="{Binding Contrast}" Style="{StaticResource ModernSlider}" />
+                        <TextBlock Text="Contrast"   Style="{StaticResource TextLabel}" Margin="0,6,0,0"/>
+                        <Slider    Value="{Binding Contrast}"   Minimum="-1" Maximum="1" Style="{StaticResource ModernSlider}"/>
 
-                        <TextBlock Text="Saturation" Style="{StaticResource TextLabel}" Margin="0,6,0,0" />
-                        <Slider Value="{Binding Saturation}" Style="{StaticResource ModernSlider}" />
+                        <TextBlock Text="Saturation" Style="{StaticResource TextLabel}" Margin="0,6,0,0"/>
+                        <Slider    Value="{Binding Saturation}" Minimum="-1" Maximum="1" Style="{StaticResource ModernSlider}"/>
 
-                        <TextBlock Text="Sharpness" Style="{StaticResource TextLabel}" Margin="0,6,0,0" />
-                        <Slider Value="{Binding Sharpness}" Minimum="0" Maximum="1"
-                                Style="{StaticResource ModernSlider}" />
+                        <TextBlock Text="Sharpness"  Style="{StaticResource TextLabel}" Margin="0,6,0,0"/>
+                        <Slider    Value="{Binding Sharpness}"  Minimum="0"  Maximum="1" Style="{StaticResource ModernSlider}"/>
 
-                        <TextBlock Text="Blur" Style="{StaticResource TextLabel}" Margin="0,6,0,0" />
-                        <Slider Value="{Binding Blur}" Minimum="0" Maximum="1"
-                                Style="{StaticResource ModernSlider}" />
+                        <CheckBox  Content="Auto Enhance" IsChecked="{Binding AutoEnhance}" Margin="0,8,0,8"/>
 
-                        <CheckBox Content="Auto Enhance" IsChecked="{Binding AutoEnhance}" Margin="0,8,0,0" />
-
-                        <WrapPanel Margin="0,12,0,0">
-                            <Button Content="Apply" Style="{StaticResource PrimaryButton}"
-                                    Command="{Binding ApplyPhotoEnhancementsCommand}"
-                                    Padding="14,8" FontSize="12" Margin="0,0,8,0" />
-                            <Button Content="Reset" Style="{StaticResource SecondaryButton}"
-                                    Command="{Binding ResetPhotoAdjustmentsCommand}"
-                                    Padding="14,8" FontSize="12" />
+                        <WrapPanel>
+                            <Button Content="✅ Apply"  Style="{StaticResource PrimaryButton}"   Command="{Binding ApplyPhotoEnhancementsCommand}" Padding="12,7" FontSize="12" Margin="0,0,6,0"/>
+                            <Button Content="↺ Reset"  Style="{StaticResource SecondaryButton}" Command="{Binding ResetPhotoAdjustmentsCommand}"   Padding="12,7" FontSize="12"/>
                         </WrapPanel>
-
-                        <Separator Margin="0,12" />
-                        <!-- QR Code section -->
-                        <TextBlock Text="QR Code" Style="{StaticResource TextTitle}" Margin="0,0,0,8" />
-                        <TextBox Text="{Binding QrData, Mode=OneWay}"
-                                 Style="{StaticResource ModernTextBox}"
-                                 IsReadOnly="True" Height="60"
-                                 TextWrapping="Wrap" FontSize="10" />
                     </StackPanel>
                 </ScrollViewer>
             </Border>
         </Grid>
+
+        <!-- ── Status bar ───────────────────────────────────────────── -->
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0" Padding="12,0">
+            <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center"
+                       FontSize="12" Foreground="{StaticResource BrandBlueBrush}"/>
+        </Border>
     </Grid>
 </UserControl>

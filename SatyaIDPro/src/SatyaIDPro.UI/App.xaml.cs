@@ -11,8 +11,7 @@ using SatyaIDPro.Printing;
 using SatyaIDPro.Scanner;
 using SatyaIDPro.Services;
 using SatyaIDPro.Services.OCR;
-using SatyaIDPro.Services.QRCode;
-using SatyaIDPro.UI.ViewModels;
+using SatyaIDPro.Services.QRCode;using SatyaIDPro.UI.ViewModels;
 using SatyaIDPro.UI.ViewModels.Pages;
 using SatyaIDPro.UI.Views;
 using System.IO;
@@ -60,12 +59,23 @@ public partial class App
                 {
                     services.AddInfrastructure(dbPath);
 
-                    services.AddScoped(sp =>
-                        new TesseractOcrService(tessData,
-                            sp.GetRequiredService<ILogger<TesseractOcrService>>()));
                     services.AddScoped<QRCodeService>();
                     services.AddScoped<PdfConversionService>();
-                    services.AddScoped<IDocumentDetectionService, DocumentDetectionService>();
+                    // Tesseract OCR optional — null if tessdata folder missing
+                    services.AddScoped<TesseractOcrService?>(sp =>
+                    {
+                        if (!Directory.Exists(tessData) ||
+                            !Directory.EnumerateFiles(tessData, "*.traineddata").Any())
+                            return null;
+                        try { return new TesseractOcrService(tessData, sp.GetRequiredService<ILogger<TesseractOcrService>>()); }
+                        catch { return null; }
+                    });
+                    services.AddScoped<IDocumentDetectionService>(sp =>
+                        new DocumentDetectionService(
+                            sp.GetRequiredService<QRCodeService>(),
+                            sp.GetRequiredService<PdfConversionService>(),
+                            sp.GetRequiredService<ILogger<DocumentDetectionService>>(),
+                            sp.GetService<TesseractOcrService>()));
                     services.AddScoped<IImageProcessingService, ImageProcessingService>();
                     services.AddScoped<IPrintService, PrintService>();
                     services.AddScoped<IScannerService, ScannerService>();
@@ -105,19 +115,9 @@ public partial class App
                 await db.Database.MigrateAsync();
             }
 
-            // Show Login Window
-            var loginVm  = _host.Services.GetRequiredService<LoginViewModel>();
-            var loginWin = new LoginWindow { DataContext = loginVm };
-
-            loginVm.LoginSucceeded += () =>
-            {
-                loginWin.Close();
-                var mainWin = _host.Services.GetRequiredService<MainWindow>();
-                mainWin.DataContext = _host.Services.GetRequiredService<MainViewModel>();
-                mainWin.Show();
-            };
-
-            loginWin.Show();
+            // ── Skip Login — open MainWindow directly ──────────────────
+            var mainWin = _host.Services.GetRequiredService<MainWindow>();
+            mainWin.Show();
         }
         catch (Exception ex)
         {

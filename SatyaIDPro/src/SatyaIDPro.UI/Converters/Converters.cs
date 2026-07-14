@@ -12,6 +12,15 @@ public class InverseBoolConverter : IValueConverter
     public object ConvertBack(object value, Type t, object p, CultureInfo c) => value is bool b && !b;
 }
 
+/// <summary>true → Collapsed, false → Visible (inverse of BooleanToVisibilityConverter).</summary>
+public class InverseBoolToVisibilityConverter : IValueConverter
+{
+    public object Convert(object value, Type t, object p, CultureInfo c)
+        => value is bool b && b ? Visibility.Collapsed : Visibility.Visible;
+    public object ConvertBack(object v, Type t, object p, CultureInfo c)
+        => throw new NotImplementedException();
+}
+
 /// <summary>null → Collapsed, not-null → Visible.</summary>
 public class NullToVisibilityConverter : IValueConverter
 {

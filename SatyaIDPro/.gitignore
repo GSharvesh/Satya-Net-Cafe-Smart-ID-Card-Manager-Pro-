@@ -1,0 +1,50 @@
+## .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.userprefs
+*.DotSettings
+TestResults/
+*.nupkg
+*.snupkg
+publish/
+artifacts/
+
+## Build logs
+*.log
+build_final.txt
+build_out.txt
+build_err.txt
+build_output.txt
+publish.txt
+crash.log
+restore.log
+
+## Database files (user data — not committed)
+*.db
+*.db-shm
+*.db-wal
+
+## OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+## Published output (binary, not source)
+D:\Satya Net Cafe\SatyaIDPro_App\
+
+## Secrets / keys
+*.pfx
+*.key
+tessdata/
+
+## Rider / JetBrains
+.idea/
+*.DotSettings.user
+
+## NuGet
+packages/
+*.lock.json
+!packages.lock.json
